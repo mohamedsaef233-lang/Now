@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - MedBuild3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .settings-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .settings-header {
+            background: linear-gradient(135deg, #1e88e5, #00acc1);
+            padding: 30px 25px;
+            position: relative;
+            text-align: center;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+        
+        .settings-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        .settings-subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .settings-content {
+            padding: 0;
+        }
+        
+        .settings-section {
+            padding: 25px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .settings-section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c387e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #1e88e5;
+            font-size: 1.2rem;
+        }
+        
+        .settings-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #f8fafc;
+        }
+        
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+        
+        .settings-item:hover {
+            background: #f8fafc;
+            margin: 0 -15px;
+            padding: 18px 15px;
+            border-radius: 10px;
+        }
+        
+        .item-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 1.2rem;
+            color: #1e88e5;
+            transition: all 0.3s ease;
+        }
+        
+        .settings-item:hover .item-icon {
+            background: #1e88e5;
+            color: white;
+        }
+        
+        .item-content {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 3px;
+            font-size: 1rem;
+        }
+        
+        .item-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .item-arrow {
+            color: #cbd5e1;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .settings-item:hover .item-arrow {
+            color: #1e88e5;
+            transform: translateX(-5px);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #1e88e5;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        
+        .account-info {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .user-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #1e88e5;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 15px;
+        }
+        
+        .user-name {
+            font-weight: 700;
+            color: #2c387e;
+            margin-bottom: 5px;
+        }
+        
+        .user-email {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .payment-method {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            border-color: #1e88e5;
+            transform: translateY(-2px);
+        }
+        
+        .payment-method.active {
+            border-color: #1e88e5;
+            background: #e3f2fd;
+        }
+        
+        .payment-icon {
+            font-size: 2rem;
+            color: #1e88e5;
+            margin-bottom: 10px;
+        }
+        
+        .payment-name {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .contact-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .contact-option {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-option:hover {
+            border-color: #1e88e5;
+            transform: translateY(-2px);
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: #1e88e5;
+            margin-bottom: 10px;
+        }
+        
+        .contact-name {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 480px) {
+            .settings-header {
+                padding: 25px 20px;
+            }
+            
+            .settings-title {
+                font-size: 1.8rem;
+            }
+            
+            .settings-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <header class="settings-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <h1 class="settings-title">الإعدادات</h1>
+            <p class="settings-subtitle">إدارة التطبيق والخصائص</p>
+        </header>
+        
+        <div class="settings-content">
+            <div class="settings-section">
+                <div class="account-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-name">مستخدم MedBuild3D</div>
+                    <div class="user-email">user@medbuild3d.com</div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <div class="section-title">
+                    <i class="fas fa-credit-card"></i>
+                    <span>طرق الدفع</span>
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-method active" onclick="selectPayment('mastercard')">
+                        <div class="payment-icon">
+                            <i class="fab fa-cc-mastercard"></i>
+                        </div>
+                        <div class="payment-name">ماستر كارد</div>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPayment('visa')">
+                        <div class="payment-icon">
+                            <i class="fab fa-cc-visa"></i>
+                        </div>
+                        <div class="payment-name">فيزا</div>
+                    </div>
+                </div>
+                
+                <div class="settings-item" onclick="managePayment()">
+                    <div class="item-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-title">إدارة الدفع</div>
+                        <div class="item-desc">إضافة أو إزالة بطاقات الدفع</div>
+                    </div>
+                    <div class="item-arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <div class="section-title">
+                    <i class="fas fa-headset"></i>
+                    <span>الدعم والمساعدة</span>
+                </div>
+                
+                <div class="contact-options">
+                    <div class="contact-option" onclick="contactWhatsApp()">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-name">واتساب</div>
+                    </div>
+                    
+                    <div class="contact-option" onclick="contactCall()">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-name">اتصال</div>
+                    </div>
+                </div>
+                
+                <div class="settings-item" onclick="showAbout()">
+                    <div class="item-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-title">عن التطبيق</div>
+                        <div class="item-desc">إصدار 1.0 | MedBuild3D</div>
+                    </div>
+                    <div class="item-arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+                
+                <div class="settings-item">
+                    <div class="item-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-title">المطور</div>
+                        <div class="item-desc">Saad Zaki Ibrahim</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectPayment(method) {
+            document.querySelectorAll('.payment-method').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            alert(`تم اختيار طريقة الدفع: ${method === 'mastercard' ? 'ماستر كارد' : 'فيزا'}`);
+        }
+        
+        function managePayment() {
+            const cardNumber = prompt('الرجاء إدخال رقم البطاقة:');
+            if (cardNumber) {
+                const expiry = prompt('الرجاء إدخال تاريخ الانتهاء (MM/YY):');
+                if (expiry) {
+                    const cvv = prompt('الرجاء إدخال رمز CVV:');
+                    if (cvv) {
+                        alert('تم إضافة البطاقة بنجاح!');
+                    }
+                }
+            }
+        }
+        
+        function contactWhatsApp() {
+            const phoneNumber = '+9647734054850';
+            window.open(`https://wa.me/${phoneNumber.replace('+', '')}`, '_blank');
+        }
+        
+        function contactCall() {
+            const phoneNumber = '+9647734054850';
+            window.open(`tel:${phoneNumber}`, '_self');
+        }
+        
+        function showAbout() {
+            alert('MedBuild3D - تطبيق تفكيك الأجهزة الطبية\n\nالإصدار: 1.0\nالمطور: Saad Zaki Ibrahim\n\nتطبيق متخصص في تعليم صيانة الأجهزة الطبية');
+        }
+    </script>
+</body>
+</html>

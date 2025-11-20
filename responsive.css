@@ -1,0 +1,252 @@
+/* css/responsive.css */
+/* تنسيقات الاستجابة للشاشات المختلفة */
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    
+    .app-container {
+        border-radius: 20px;
+        margin: 0;
+    }
+    
+    .app-header {
+        padding: 30px 20px;
+    }
+    
+    .app-title {
+        font-size: 2.2rem;
+    }
+    
+    .developer-name {
+        font-size: 1rem;
+        padding: 6px 12px;
+    }
+    
+    .main-content {
+        padding: 30px 20px;
+    }
+    
+    .feature-card {
+        padding: 25px;
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .feature-title {
+        font-size: 1.2rem;
+    }
+    
+    .feature-description {
+        font-size: 0.85rem;
+    }
+    
+    /* تنسيقات صفحة التسجيل */
+    .login-container {
+        margin: 0;
+    }
+    
+    .login-header {
+        padding: 25px 20px;
+    }
+    
+    .login-title {
+        font-size: 1.8rem;
+    }
+    
+    .login-content {
+        padding: 25px 20px;
+    }
+    
+    .code-inputs {
+        gap: 8px;
+    }
+    
+    .code-input {
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    /* تنسيقات الاختبارات */
+    .test-content {
+        padding: 20px;
+    }
+    
+    .question-text {
+        font-size: 1rem;
+    }
+    
+    .option {
+        padding: 12px;
+    }
+    
+    /* تنسيقات الورشة */
+    .workshop-content {
+        padding: 20px;
+    }
+    
+    .step {
+        padding: 12px;
+    }
+    
+    .step-number {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    
+    .workshop-canvas {
+        height: 250px;
+    }
+    
+    .canvas-icon {
+        font-size: 3rem;
+    }
+    
+    /* تنسيقات الإعدادات */
+    .settings-section {
+        padding: 20px;
+    }
+    
+    .settings-item {
+        padding: 15px 0;
+    }
+    
+    .item-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .payment-methods,
+    .contact-options {
+        flex-direction: column;
+    }
+    
+    /* تنسيقات النظرية */
+    .theory-content {
+        padding: 20px;
+    }
+    
+    .component-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chapter-item {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .app-title {
+        font-size: 1.8rem;
+    }
+    
+    .feature-card {
+        padding: 20px;
+    }
+    
+    .login-title {
+        font-size: 1.6rem;
+    }
+    
+    .code-input {
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .notification {
+        left: 10px;
+        right: 10px;
+        max-width: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .app-container {
+        max-width: 400px;
+    }
+}
+
+/* دعم الشاشات الكبيرة */
+@media (min-width: 1200px) {
+    body {
+        padding: 40px;
+    }
+    
+    .app-container {
+        max-width: 440px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* دعم الوضع الأفقي في الموبايل */
+@media (max-height: 500px) and (orientation: landscape) {
+    .app-container {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .app-header {
+        padding: 20px;
+    }
+    
+    .main-content {
+        padding: 20px;
+    }
+}
+
+/* تحسينات للأجهزة التي تدعم اللمس */
+@media (hover: none) and (pointer: coarse) {
+    .feature-card:hover {
+        transform: none;
+    }
+    
+    .btn:hover {
+        transform: none;
+    }
+    
+    .settings-item:hover {
+        background: #f8fafc;
+        margin: 0;
+        padding: 18px 0;
+    }
+}
+
+/* تحسينات للقراءة */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* دعم الوضع المظلم */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --light: #1e293b;
+        --dark: #f1f5f9;
+    }
+    
+    body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    }
+    
+    .app-container {
+        background: #334155;
+        color: #f1f5f9;
+    }
+    
+    .feature-card {
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+}

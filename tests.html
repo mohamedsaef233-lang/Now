@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبارات - MedBuild3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .test-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .test-header {
+            background: linear-gradient(135deg, #00acc1, #006064);
+            padding: 30px 25px;
+            position: relative;
+            text-align: center;
+            color: white;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+        
+        .test-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        
+        .test-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .test-content {
+            padding: 25px;
+        }
+        
+        .test-info {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .test-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00acc1;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        .question-container {
+            display: none;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .question-number {
+            font-weight: 700;
+            color: #2c387e;
+        }
+        
+        .question-progress {
+            background: #f1f5f9;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            border-color: #00acc1;
+            transform: translateY(-2px);
+        }
+        
+        .option.selected {
+            border-color: #00acc1;
+            background: #e0f7fa;
+        }
+        
+        .option.correct {
+            border-color: #43a047;
+            background: #e8f5e8;
+        }
+        
+        .option.incorrect {
+            border-color: #e53935;
+            background: #ffebee;
+        }
+        
+        .option-label {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .option-text {
+            color: #64748b;
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #00acc1;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #00838f;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .results-container {
+            display: none;
+            text-align: center;
+        }
+        
+        .result-icon {
+            font-size: 4rem;
+            color: #43a047;
+            margin-bottom: 20px;
+        }
+        
+        .result-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c387e;
+            margin-bottom: 10px;
+        }
+        
+        .result-score {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #00acc1;
+            margin-bottom: 20px;
+        }
+        
+        .result-details {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: #64748b;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .lifelines {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .lifeline {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .lifeline:hover {
+            border-color: #00acc1;
+        }
+        
+        .lifeline:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .lifeline i {
+            color: #00acc1;
+            margin-bottom: 5px;
+        }
+        
+        .lifeline span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+        
+        @media (max-width: 480px) {
+            .test-header {
+                padding: 25px 20px;
+            }
+            
+            .test-title {
+                font-size: 1.8rem;
+            }
+            
+            .test-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <header class="test-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <h1 class="test-title">الاختبارات</h1>
+            <p class="test-subtitle">اختبر معرفتك بالأجهزة الطبية</p>
+        </header>
+        
+        <div class="test-content">
+            <!-- شاشة بداية الاختبار -->
+            <div id="startScreen">
+                <div class="test-info">
+                    <h3>اختبار الحمام المائي</h3>
+                    <p>اختبر معرفتك بجهاز الحمام المائي الطبي</p>
+                    
+                    <div class="test-stats">
+                        <div class="stat">
+                            <div class="stat-value">15</div>
+                            <div class="stat-label">سؤال</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">20</div>
+                            <div class="stat-label">دقيقة</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">70%</div>
+                            <div class="stat-label">نسبة النجاح</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lifelines">
+                    <div class="lifeline" onclick="useLifeline('skip')">
+                        <i class="fas fa-forward"></i>
+                        <div>تخطي سؤال</div>
+                        <span>2 متبقي</span>
+                    </div>
+                    
+                    <div class="lifeline" onclick="useLifeline('eliminate')">
+                        <i class="fas fa-times-circle"></i>
+                        <div>حذف خيارين</div>
+                        <span>1 متبقي</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="startTest()">بدء الاختبار</button>
+            </div>
+            
+            <!-- شاشة الأسئلة -->
+            <div id="questionScreen" class="question-container">
+                <div class="question-header">
+                    <div class="question-number">سؤال <span id="currentQuestion">1</span>/15</div>
+                    <div class="question-progress"><span id="timer">20:00</span></div>
+                </div>
+                
+                <div class="question-text" id="questionText">
+                    ما هو الغرض الأساسي من الحمّام المائي في التطبيقات الطبية؟
+                </div>
+                
+                <div class="options-container" id="optionsContainer">
+                    <!-- سيتم ملء الخيارات ديناميكياً -->
+                </div>
+                
+                <div class="test-controls">
+                    <button class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn" disabled>السابق</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">التالي</button>
+                </div>
+            </div>
+            
+            <!-- شاشة النتائج -->
+            <div id="resultsScreen" class="results-container">
+                <div class="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="result-title">تهانينا!</div>
+                <div class="result-score" id="finalScore">85%</div>
+                
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span class="detail-label">الإجابات الصحيحة:</span>
+                        <span class="detail-value" id="correctAnswers">13/15</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">الوقت المستغرق:</span>
+                        <span class="detail-value" id="timeTaken">15:30</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">التقييم:</span>
+                        <span class="detail-value" id="rating">ممتاز</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="restartTest()">إعادة الاختبار</button>
+                <button class="btn btn-secondary" onclick="goHome()">العودة للرئيسية</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // الأسئلة والإجابات
+        const questions = [
+            {
+                question: "ما هو الغرض الأساسي من الحمّام المائي في التطبيقات الطبية؟",
+                options: [
+                    "تبريد العينات",
+                    "توفير بيئة تسخين مستقرة",
+                    "تعقيم المعدات",
+                    "خلط المواد الكيميائية"
+                ],
+                correct: 1
+            },
+            {
+                question: "ما هو نطاق درجة الحرارة النموذجي للحمّام المائي؟",
+                options: [
+                    "0°C إلى 50°C",
+                    "30°C إلى 100°C", 
+                    "50°C إلى 150°C",
+                    "100°C إلى 200°C"
+                ],
+                correct: 1
+            },
+            // يمكنك إضافة بقية الأسئلة هنا...
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let lifelines = {
+            skip: 2,
+            eliminate: 1
+        };
+        let timer;
+        let timeLeft = 20 * 60; // 20 دقيقة بالثواني
+
+        function startTest() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('questionScreen').style.display = 'block';
+            loadQuestion(0);
+            startTimer();
+        }
+
+        function loadQuestion(index) {
+            const question = questions[index];
+            document.getElementById('currentQuestion').textContent = index + 1;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, i) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-label">${String.fromCharCode(1570 + i)})</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionElement.onclick = () => selectOption(i);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // تحديث حالة الأزرار
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').textContent = index === questions.length - 1 ? 'إنهاء' : 'التالي';
+        }
+
+        function selectOption(optionIndex) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            options[optionIndex].classList.add('selected');
+            
+            userAnswers[currentQuestionIndex] = optionIndex;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            } else {
+                finishTest();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+
+        function useLifeline(type) {
+            if (lifelines[type] > 0) {
+                lifelines[type]--;
+                // تطبيق تأثير الـ lifeline
+                alert(`تم استخدام ${type === 'skip' ? 'تخطي السؤال' : 'حذف خيارين'}`);
+            }
+        }
+
+        function startTimer() {
+            timer = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function finishTest() {
+            clearInterval(timer);
+            
+            // حساب النتائج
+            let correct = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correct) {
+                    correct++;
+                }
+            });
+            
+            const score = Math.round((correct / questions.length) * 100);
+            
+            // عرض النتائج
+            document.getElementById('questionScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+            
+            document.getElementById('finalScore').textContent = `${score}%`;
+            document.getElementById('correctAnswers').textContent = `${correct}/${questions.length}`;
+            document.getElementById('timeTaken').textContent = document.getElementById('timer').textContent;
+            document.getElementById('rating').textContent = 
+                score >= 90 ? 'ممتاز' : score >= 70 ? 'جيد جداً' : score >= 50 ? 'مقبول' : 'ضعيف';
+        }
+
+        function restartTest() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            timeLeft = 20 * 60;
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+        }
+
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

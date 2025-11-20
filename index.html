@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedBuild3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* إضافة أي تنسيقات إضافية مطلوبة */
+        .user-info {
+            display: none;
+        }
+        
+        .progress-section {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .progress-display {
+            margin: 15px 0;
+        }
+        
+        .auth-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .auth-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <!-- زر الإعدادات -->
+            <a href="settings.html" class="settings-btn">
+                <i class="fas fa-ellipsis-v"></i>
+            </a>
+            
+            <!-- زر تسجيل الدخول/الخروج -->
+            <button class="auth-button" id="authButton" style="position: absolute; top: 25px; left: 25px;">
+                تسجيل الدخول
+            </button>
+            
+            <div class="logo">
+                <i class="fas fa-stethoscope"></i>
+            </div>
+            <h1 class="app-title">MedBuild3D</h1>
+            <div class="developer-name">Saad Zaki Ibrahim</div>
+            <p class="app-subtitle">تفكيك الأجهزة الطبية</p>
+            
+            <!-- معلومات المستخدم -->
+            <div class="user-info" id="userInfo">
+                <div class="user-name" id="userName"></div>
+                <div class="user-progress" id="userProgress"></div>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <!-- قسم التقدم -->
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <h3 style="color: #2c387e; margin-bottom: 15px;">تقدمك في الدورة</h3>
+                <div class="progress-display" id="progressDisplay">
+                    <!-- سيتم ملؤه ديناميكياً -->
+                </div>
+            </div>
+            
+            <div class="features-grid">
+                <!-- زر النظري -->
+                <div class="feature-card theory" data-section="theory">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-medical"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h2 class="feature-title">النظري</h2>
+                        <p class="feature-description">شروحات الأجهزة الطبية</p>
+                    </div>
+                    <div class="feature-arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+                
+                <!-- زر العملي -->
+                <div class="feature-card practice" data-section="practice">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h2 class="feature-title">العملي</h2>
+                        <p class="feature-description">تدريب تفكيك وتجميع</p>
+                    </div>
+                    <div class="feature-arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+                
+                <!-- زر الاختبارات -->
+                <div class="feature-card tests" data-section="tests">
+                    <div class="feature-icon">
+                        <i class="fas fa-star-of-life"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h2 class="feature-title">الاختبارات</h2>
+                        <p class="feature-description">أسئلة وتقييم المستوى</p>
+                    </div>
+                    <div class="feature-arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <div class="copyright">جميع الحقوق محفوظة لدى MedBuild3D</div>
+            <div class="year">© 2026</div>
+        </footer>
+    </div>
+
+    <!-- تحميل مكتبات JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/init.js"></script>
+
+    <script>
+        // تهيئة واجهة المستخدم
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserInterface();
+            setupEventListeners();
+        });
+
+        function updateUserInterface() {
+            const user = authManager.getCurrentUser();
+            const authButton = document.getElementById('authButton');
+            const userInfo = document.getElementById('userInfo');
+            const progressSection = document.getElementById('progressSection');
+            const progressDisplay = document.getElementById('progressDisplay');
+
+            if (user) {
+                // المستخدم مسجل دخول
+                authButton.textContent = 'تسجيل الخروج';
+                authButton.onclick = () => {
+                    authManager.logout();
+                    window.location.reload();
+                };
+
+                userInfo.style.display = 'block';
+                progressSection.style.display = 'block';
+
+                // عرض معلومات المستخدم
+                document.getElementById('userName').textContent = user.name || 'مستخدم MedBuild3D';
+
+                // عرض التقدم
+                const stats = progressManager.getUserStats();
+                if (stats) {
+                    progressDisplay.innerHTML = `
+                        <div class="progress-item">
+                            <span>التقدم العام:</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${stats.overallProgress}%"></div>
+                            </div>
+                            <span>${stats.overallProgress}%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-around; margin-top: 15px; font-size: 0.8rem; color: #64748b;">
+                            <div>النظري: ${stats.theoryProgress.completed}/${stats.theoryProgress.total}</div>
+                            <div>العملي: ${stats.practiceProgress.completed}/${stats.practiceProgress.total}</div>
+                            <div>الاختبارات: ${stats.testsProgress.completed}</div>
+                        </div>
+                    `;
+                }
+
+            } else {
+                // المستخدم غير مسجل
+                authButton.textContent = 'تسجيل الدخول';
+                authButton.onclick = () => {
+                    window.location.href = 'login.html';
+                };
+
+                userInfo.style.display = 'none';
+                progressSection.style.display = 'none';
+            }
+        }
+
+        function setupEventListeners() {
+            // التنقل بين الأقسام
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const section = this.dataset.section;
+                    navigateToSection(section);
+                });
+            });
+
+            // تأثيرات النقر
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                
+                card.addEventListener('mouseup', function() {
+                    this.style.transform = '';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+        }
+
+        function navigateToSection(section) {
+            const user = authManager.getCurrentUser();
+            
+            if (!user && section !== 'theory') {
+                // إذا كان غير مسجل ويحاول الدخول لأقسام تتطلب تسجيل
+                notify.warning('يجب تسجيل الدخول للوصول إلى هذا القسم');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            switch(section) {
+                case 'theory':
+                    window.location.href = 'theory.html';
+                    break;
+                case 'practice':
+                    // التحقق من الاشتراك للوصول للعملي
+                    if (user.subscription === 'premium') {
+                        window.location.href = 'practice.html';
+                    } else {
+                        paymentManager.showPaymentModal(25, 
+                            (result) => {
+                                notify.success('تم الدفع بنجاح! يمكنك الآن الوصول للورشة التفاعلية');
+                                window.location.href = 'practice.html';
+                            },
+                            (error) => {
+                                notify.error(error);
+                            }
+                        );
+                    }
+                    break;
+                case 'tests':
+                    window.location.href = 'tests.html';
+                    break;
+                default:
+                    console.log('قسم غير معروف:', section);
+            }
+        }
+
+        // التأكد من تحميل جميع الملفات
+        window.addEventListener('load', function() {
+            console.log('MedBuild3D loaded successfully');
+            
+            // عرض رسالة ترحيب إذا كان مسجلاً
+            const user = authManager.getCurrentUser();
+            if (user) {
+                setTimeout(() => {
+                    notify.success(`مرحباً بعودتك، ${user.name || 'مستخدم'}!`, 'أهلاً وسهلاً');
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

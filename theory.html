@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشرح النظري - MedBuild3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .theory-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .theory-header {
+            background: linear-gradient(135deg, #1e88e5, #0d47a1);
+            padding: 30px 25px;
+            position: relative;
+            text-align: center;
+            color: white;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+        
+        .theory-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        
+        .theory-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .theory-content {
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .chapter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .chapter-item {
+            padding: 20px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .chapter-item:hover {
+            border-color: #1e88e5;
+            transform: translateY(-2px);
+        }
+        
+        .chapter-item.active {
+            border-color: #1e88e5;
+            background: #e3f2fd;
+        }
+        
+        .chapter-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: #1e88e5;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .chapter-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .chapter-desc {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .content-text {
+            line-height: 1.8;
+            color: #374151;
+            margin-bottom: 20px;
+        }
+        
+        .content-image {
+            width: 100%;
+            border-radius: 12px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: #1e88e5;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #1e88e5;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+        
+        @media (max-width: 480px) {
+            .theory-header {
+                padding: 25px 20px;
+            }
+            
+            .theory-title {
+                font-size: 1.8rem;
+            }
+            
+            .theory-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="theory-container">
+        <header class="theory-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <h1 class="theory-title">الشرح النظري</h1>
+            <p class="theory-subtitle">شروحات الأجهزة الطبية</p>
+        </header>
+        
+        <div class="theory-content">
+            <!-- قائمة الفصول -->
+            <div id="chaptersList" class="chapter-list">
+                <div class="chapter-item active" onclick="showChapter('intro')">
+                    <div class="chapter-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="chapter-title">مقدمة عن الحمام المائي</div>
+                    <div class="chapter-desc">تعريف واستخدامات الجهاز الأساسية</div>
+                </div>
+                
+                <div class="chapter-item" onclick="showChapter('principle')">
+                    <div class="chapter-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="chapter-title">مبدأ العمل</div>
+                    <div class="chapter-desc">كيف يعمل الحمام المائي</div>
+                </div>
+                
+                <div class="chapter-item" onclick="showChapter('components')">
+                    <div class="chapter-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div class="chapter-title">المكونات الأساسية</div>
+                    <div class="chapter-desc">أجزاء الجهاز ووظائفها</div>
+                </div>
+                
+                <div class="chapter-item" onclick="showChapter('types')">
+                    <div class="chapter-icon">
+                        <i class="fas fa-list"></i>
+                    </div>
+                    <div class="chapter-title">أنواع الحمامات المائية</div>
+                    <div class="chapter-desc">الاختلافات والتطبيقات</div>
+                </div>
+                
+                <div class="chapter-item" onclick="showChapter('maintenance')">
+                    <div class="chapter-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="chapter-title">الصيانة والسلامة</div>
+                    <div class="chapter-desc">إجراءات التشغيل الآمن</div>
+                </div>
+            </div>
+            
+            <!-- محتوى الفصول -->
+            <div id="chaptersContent">
+                <!-- الفصل 1: المقدمة -->
+                <div id="intro" class="content-section active">
+                    <h2 class="section-title">الحمام المائي الطبي</h2>
+                    <div class="content-text">
+                        <p><strong>مقدمة</strong></p>
+                        <p>يُستخدم حمام الماء المخبري لتسخين العينات في المختبر. تشمل بعض تطبيقاته المحافظة على خطوط الخلايا (cell lines) أو تسخين المواد الكيميائية القابلة للاشتعال التي قد تحترق إذا تعرضت للهب المكشوف.</p>
+                        
+                        <p><strong>التطبيقات الطبية:</strong></p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-vial"></i> تحضير العينات المخبرية</li>
+                            <li><i class="fas fa-dna"></i> تفاعل البوليميراز المتسلسل (PCR)</li>
+                            <li><i class="fas fa-microscope"></i> الزراعة الميكروبية</li>
+                            <li><i class="fas fa-flask"></i> تسخين المحاليل الكيميائية</li>
+                            <li><i class="fas fa-procedures"></i> التطبيقات الجراحية</li>
+                        </ul>
+                        
+                        <p>يتكون حمام الماء عموماً من وحدة تسخين، وحجرة من الفولاذ المقاوم للصدأ (ستانلس ستيل) تحمل الماء والعينات، وواجهة تحكم.</p>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" disabled>السابق</button>
+                        <button class="btn btn-primary" onclick="showChapter('principle')">التالي</button>
+                    </div>
+                </div>
+                
+                <!-- الفصل 2: مبدأ العمل -->
+                <div id="principle" class="content-section">
+                    <h2 class="section-title">مبدأ عمل الحمام المائي</h2>
+                    <div class="content-text">
+                        <p><strong>آلية العمل:</strong></p>
+                        <p>يعمل حمام الماء بوجود حساس لدرجة الحرارة (temperature sensor)، والذي ينقل درجة حرارة الماء في الجهاز إلى قيمة مقاومة، يتم تضخيمها ومقارنتها باستخدام مضخم متكامل، والذي بدوره يضع إشارات التحكم في المخرجات والمحتوى الأمثل.</p>
+                        
+                        <p><strong>نقل الحرارة:</strong></p>
+                        <p>يحافظ هذا على طاقة تسخين أنبوب التسخين الكهربائي، وبالتالي يُبقي الحمام عند درجة حرارة ثابتة.</p>
+                        
+                        <p><strong>نطاق درجة الحرارة:</strong></p>
+                        <p>يتراوح نطاق درجة الحرارة في حمام الماء بين 30°C و 100°C. للحفاظ على درجة الحرارة ثابتة، يستخدم حمام الماء الحرارة المتداولة لتوليد حركة أثناء التسخين داخل العينة.</p>
+                        
+                        <p><strong>ملاحظة هامة:</strong></p>
+                        <p>إذا كانت العينة تتطلب درجة حرارة أعلى من 100°C، يُفضل استخدام حمام الزيت أو الرمل أو السيليكون.</p>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" onclick="showChapter('intro')">السابق</button>
+                        <button class="btn btn-primary" onclick="showChapter('components')">التالي</button>
+                    </div>
+                </div>
+                
+                <!-- الفصل 3: المكونات -->
+                <div id="components" class="content-section">
+                    <h2 class="section-title">المكونات الأساسية</h2>
+                    <div class="content-text">
+                        <p><strong>مكونات الحمام المائي:</strong></p>
+                        
+                        <ul class="feature-list">
+                            <li><i class="fas fa-box"></i> <strong>الوعاء أو الحوض:</strong> يُصنع من الفولاذ المقاوم للصدأ المعزول</li>
+                            <li><i class="fas fa-thermometer-half"></i> <strong>مقياس الحرارة:</strong> لفحص درجة الحرارة</li>
+                            <li><i class="fas fa-fire"></i> <strong>السخان:</strong> يحتوي على حساس حرارة Cu50</li>
+                            <li><i class="fas fa-sliders-h"></i> <strong>الثرموستات:</strong> يحافظ على درجة حرارة ثابتة</li>
+                            <li><i class="fas fa-fan"></i> <strong>الجهاز المروحي:</strong> لتدوير الماء (في النوع الدوراني)</li>
+                            <li><i class="fas fa-lightbulb"></i> <strong>ضوء المؤشر:</strong> يدل على وضع التسخين</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" onclick="showChapter('principle')">السابق</button>
+                        <button class="btn btn-primary" onclick="showChapter('types')">التالي</button>
+                    </div>
+                </div>
+                
+                <!-- الفصل 4: الأنواع -->
+                <div id="types" class="content-section">
+                    <h2 class="section-title">أنواع الحمامات المائية</h2>
+                    <div class="content-text">
+                        <p><strong>1. الحمام المائي الهزاز (Shaking Water Bath):</strong></p>
+                        <p>يحتوي على تحكم إضافي بالاهتزاز، والذي يساعد في حركة الماء الساخن وعينة الاختبار السائلة. يستخدم في المختبرات الميكروبيولوجية لتحضين المزارع النامية.</p>
+                        
+                        <p><strong>2. الحمام المائي الدوراني (Circulating Water Bath):</strong></p>
+                        <p>يُستخدم في التجارب الإنزيمية والمصلية. يتم تدوير الماء الساخن بشكل كامل في جميع أنحاء الحوض، مما يؤدي إلى درجة حرارة أكثر انتظاماً.</p>
+                        
+                        <p><strong>3. الحمام المائي غير الدوراني (Non-circulating Water Bath):</strong></p>
+                        <p>تعتمد على الحمل الحراري بدلاً من التسخين المنتظم، مما ينتج عنه دقة أقل في التحكم بدرجة الحرارة.</p>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" onclick="showChapter('components')">السابق</button>
+                        <button class="btn btn-primary" onclick="showChapter('maintenance')">التالي</button>
+                    </div>
+                </div>
+                
+                <!-- الفصل 5: الصيانة -->
+                <div id="maintenance" class="content-section">
+                    <h2 class="section-title">الصيانة والسلامة</h2>
+                    <div class="content-text">
+                        <p><strong>إجراءات الصيانة:</strong></p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-tint"></i> استخدام الماء المقطر لتجنب الترسبات</li>
+                            <li><i class="fas fa-sync"></i> تغيير الماء بانتظام</li>
+                            <li><i class="fas fa-broom"></i> التنظيف الدوري للحوض</li>
+                            <li><i class="fas fa-calendar-check"></i> معايرة الجهاز دورياً</li>
+                            <li><i class="fas fa-shield-alt"></i> التأكد من التوصيل الكهربائي الآمن</li>
+                        </ul>
+                        
+                        <p><strong>إجراءات السلامة:</strong></p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-exclamation-triangle"></i> عدم لمس السخان أثناء التشغيل</li>
+                            <li><i class="fas fa-fill-drip"></i> الحفاظ على مستوى الماء المناسب</li>
+                            <li><i class="fas fa-plug"></i> فصل التيار الكهربائي قبل التنظيف</li>
+                            <li><i class="fas fa-temperature-high"></i> مراقبة درجة الحرارة باستمرار</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" onclick="showChapter('types')">السابق</button>
+                        <button class="btn btn-primary" onclick="goToPractice()">الانتقال للعملي</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showChapter(chapterId) {
+            // إخفاء جميع الفصول
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // إزالة التحديد من جميع العناصر
+            document.querySelectorAll('.chapter-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // إظهار الفصل المطلوب
+            document.getElementById(chapterId).classList.add('active');
+            
+            // تحديد العنصر في القائمة
+            event.currentTarget.classList.add('active');
+            
+            // التمرير للأعلى
+            document.querySelector('.theory-content').scrollTop = 0;
+        }
+        
+        function goToPractice() {
+            if (confirm('هل تريد الانتقال إلى التطبيق العملي للجهاز؟')) {
+                window.location.href = 'practice.html';
+            }
+        }
+    </script>
+</body>
+</html>

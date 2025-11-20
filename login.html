@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - MedBuild3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --medical-blue: #1e88e5;
+            --medical-green: #43a047;
+            --medical-teal: #00acc1;
+            --dark: #2c387e;
+            --light: #f8fdff;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --radius: 24px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid #e3f2fd;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, var(--medical-blue), var(--medical-teal));
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .login-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        .login-subtitle {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .login-content {
+            padding: 40px 30px;
+        }
+        
+        .login-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .login-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .login-option:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+        }
+        
+        .login-option i {
+            font-size: 1.2rem;
+            color: var(--medical-blue);
+        }
+        
+        .login-option span {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: #94a3b8;
+        }
+        
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        
+        .divider span {
+            padding: 0 15px;
+        }
+        
+        .login-form {
+            display: none;
+            text-align: right;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--medical-blue);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.2);
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--medical-blue);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+        
+        .code-inputs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .code-input {
+            flex: 1;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+        }
+        
+        .code-input:focus {
+            outline: none;
+            border-color: var(--medical-blue);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.2);
+        }
+        
+        .resend-code {
+            color: var(--medical-blue);
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        
+        .login-footer {
+            background: linear-gradient(135deg, #2c387e, #1a237e);
+            padding: 25px 30px;
+            text-align: center;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                border-radius: 20px;
+            }
+            
+            .login-header {
+                padding: 30px 20px;
+            }
+            
+            .login-title {
+                font-size: 1.8rem;
+            }
+            
+            .login-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <header class="login-header">
+            <div class="logo">
+                <i class="fas fa-stethoscope"></i>
+            </div>
+            <h1 class="login-title">MedBuild3D</h1>
+            <p class="login-subtitle">تفكيك الأجهزة الطبية</p>
+        </header>
+        
+        <div class="login-content">
+            <div class="login-options">
+                <div class="login-option" onclick="showEmailForm()">
+                    <i class="fas fa-envelope"></i>
+                    <span>التسجيل بالبريد الإلكتروني</span>
+                </div>
+                
+                <div class="login-option" onclick="showPhoneForm()">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>التسجيل برقم الهاتف</span>
+                </div>
+                
+                <div class="login-option" onclick="googleLogin()">
+                    <i class="fab fa-google"></i>
+                    <span>التسجيل بحساب جوجل</span>
+                </div>
+            </div>
+            
+            <div class="divider">
+                <span>أو</span>
+            </div>
+            
+            <!-- نموذج البريد الإلكتروني -->
+            <div id="emailForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-input" id="emailInput" placeholder="example@email.com">
+                </div>
+                <button class="btn btn-primary" onclick="sendEmailCode()">إرسال رمز التحقق</button>
+            </div>
+            
+            <!-- نموذج رقم الهاتف -->
+            <div id="phoneForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    <input type="tel" class="form-input" id="phoneInput" placeholder="+964 XXX XXX XXXX">
+                </div>
+                <button class="btn btn-primary" onclick="sendSMSCode()">إرسال رمز التحقق</button>
+            </div>
+            
+            <!-- نموذج إدخال الرمز -->
+            <div id="codeForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label">أدخل رمز التحقق</label>
+                    <div class="code-inputs">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 1)">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 2)">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 3)">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 4)">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 5)">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 6)">
+                    </div>
+                    <div class="resend-code" onclick="resendCode()">إعادة إرسال الرمز</div>
+                </div>
+                <button class="btn btn-primary" onclick="verifyCode()">تأكيد الرمز</button>
+            </div>
+            
+            <button class="btn btn-secondary" onclick="skipLogin()" style="margin-top: 15px;">تخطي التسجيل</button>
+        </div>
+        
+        <footer class="login-footer">
+            <div class="copyright">جميع الحقوق محفوظة لدى MedBuild3D</div>
+            <div class="year">© 2026</div>
+        </footer>
+    </div>
+
+    <script>
+        let currentMethod = '';
+        let verificationCode = '';
+        
+        function showEmailForm() {
+            document.getElementById('emailForm').style.display = 'block';
+            document.getElementById('phoneForm').style.display = 'none';
+            document.getElementById('codeForm').style.display = 'none';
+            currentMethod = 'email';
+        }
+        
+        function showPhoneForm() {
+            document.getElementById('phoneForm').style.display = 'block';
+            document.getElementById('emailForm').style.display = 'none';
+            document.getElementById('codeForm').style.display = 'none';
+            currentMethod = 'phone';
+        }
+        
+        function googleLogin() {
+            alert('سيتم توجيهك لتسجيل الدخول بحساب جوجل');
+            // في التطبيق الحقيقي: window.location.href = 'google-auth-endpoint';
+        }
+        
+        function sendEmailCode() {
+            const email = document.getElementById('emailInput').value;
+            if (!email) {
+                alert('الرجاء إدخال البريد الإلكتروني');
+                return;
+            }
+            
+            verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+            alert(`تم إرسال رمز التحقق إلى: ${email}\n\nرمز التحقق: ${verificationCode}`);
+            
+            document.getElementById('emailForm').style.display = 'none';
+            document.getElementById('codeForm').style.display = 'block';
+        }
+        
+        function sendSMSCode() {
+            const phone = document.getElementById('phoneInput').value;
+            if (!phone) {
+                alert('الرجاء إدخال رقم الهاتف');
+                return;
+            }
+            
+            verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+            alert(`تم إرسال رمز التحقق إلى: ${phone}\n\nرمز التحقق: ${verificationCode}`);
+            
+            document.getElementById('phoneForm').style.display = 'none';
+            document.getElementById('codeForm').style.display = 'block';
+        }
+        
+        function moveToNext(input, nextIndex) {
+            if (input.value.length === 1) {
+                const nextInput = input.parentElement.children[nextIndex];
+                if (nextInput) {
+                    nextInput.focus();
+                }
+            }
+        }
+        
+        function verifyCode() {
+            let enteredCode = '';
+            const inputs = document.querySelectorAll('.code-input');
+            inputs.forEach(input => {
+                enteredCode += input.value;
+            });
+            
+            if (enteredCode === verificationCode) {
+                alert('تم التحقق بنجاح! سيتم توجيهك إلى التطبيق الرئيسي');
+                window.location.href = 'index.html';
+            } else {
+                alert('رمز التحقق غير صحيح، الرجاء المحاولة مرة أخرى');
+            }
+        }
+        
+        function resendCode() {
+            verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+            alert(`تم إعادة إرسال رمز التحقق: ${verificationCode}`);
+        }
+        
+        function skipLogin() {
+            if (confirm('يمكنك استخدام التطبيق كزائر، لكن بعض الميزات ستكون محدودة. هل تريد المتابعة؟')) {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

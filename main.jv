@@ -1,0 +1,187 @@
+// js/main.js
+// الدوال الرئيسية للتطبيق
+
+class MedBuild3D {
+    constructor() {
+        this.currentUser = null;
+        this.isLoggedIn = false;
+        this.init();
+    }
+
+    init() {
+        this.checkAuthStatus();
+        this.setupEventListeners();
+        this.loadUserProgress();
+    }
+
+    // التحقق من حالة المصادقة
+    checkAuthStatus() {
+        const userData = localStorage.getItem('medbuild3d_user');
+        if (userData) {
+            this.currentUser = JSON.parse(userData);
+            this.isLoggedIn = true;
+            this.updateUIForLoggedInUser();
+        }
+    }
+
+    // إعداد مستمعي الأحداث
+    setupEventListeners() {
+        // التنقل بين الصفحات
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.feature-card')) {
+                const section = e.target.closest('.feature-card').dataset.section;
+                this.navigateTo(section);
+            }
+        });
+
+        // إدارة حالة الدفع
+        this.setupPaymentHandlers();
+    }
+
+    // التنقل بين الأقسام
+    navigateTo(section) {
+        if (!this.isLoggedIn && section !== 'theory') {
+            window.location.href = 'login.html';
+            return;
+        }
+
+        switch(section) {
+            case 'theory':
+                window.location.href = 'theory.html';
+                break;
+            case 'practice':
+                if (this.checkPaymentStatus()) {
+                    window.location.href = 'practice.html';
+                } else {
+                    this.showPaymentModal();
+                }
+                break;
+            case 'tests':
+                window.location.href = 'tests.html';
+                break;
+        }
+    }
+
+    // التحقق من حالة الدفع
+    checkPaymentStatus() {
+        const user = this.getCurrentUser();
+        return user && user.subscription === 'premium';
+    }
+
+    // عرض نافذة الدفع
+    showPaymentModal() {
+        const modal = document.createElement('div');
+        modal.className = 'payment-modal';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <h3>الوصول يتطلب اشتراك</h3>
+                <p>يجب عليك الاشتراك للوصول إلى الورشة التفاعلية</p>
+                <div class="payment-options">
+                    <button class="btn btn-primary" onclick="medBuildApp.processPayment()">
+                        <i class="fas fa-credit-card"></i> الدفع عبر ماستركارد - $25
+                    </button>
+                </div>
+                <button class="btn btn-secondary" onclick="this.closest('.payment-modal').remove()">إلغاء</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+
+    // معالجة الدفع
+    async processPayment() {
+        try {
+            // محاكاة عملية الدفع
+            const paymentResult = await this.mockPaymentProcess();
+            
+            if (paymentResult.success) {
+                this.updateUserSubscription('premium');
+                this.showSuccess('تم الدفع بنجاح! يمكنك الآن الوصول إلى جميع الميزات.');
+                window.location.href = 'practice.html';
+            }
+        } catch (error) {
+            this.showError('فشل في عملية الدفع. الرجاء المحاولة مرة أخرى.');
+        }
+    }
+
+    // محاكاة عملية الدفع
+    mockPaymentProcess() {
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                resolve({ success: true, transactionId: 'TXN_' + Date.now() });
+            }, 2000);
+        });
+    }
+
+    // تحديث اشتراك المستخدم
+    updateUserSubscription(subscription) {
+        this.currentUser.subscription = subscription;
+        localStorage.setItem('medbuild3d_user', JSON.stringify(this.currentUser));
+    }
+
+    // الحصول على المستخدم الحالي
+    getCurrentUser() {
+        return this.currentUser;
+    }
+
+    // تحديث واجهة المستخدم للمستخدم المسجل
+    updateUIForLoggedInUser() {
+        const userElements = document.querySelectorAll('.user-info');
+        userElements.forEach(element => {
+            element.textContent = this.currentUser.name || 'مستخدم MedBuild3D';
+        });
+    }
+
+    // تحميل تقدم المستخدم
+    loadUserProgress() {
+        const progress = localStorage.getItem('medbuild3d_progress');
+        if (progress) {
+            this.updateProgressBars(JSON.parse(progress));
+        }
+    }
+
+    // تحديث أشرطة التقدم
+    updateProgressBars(progress) {
+        // تحديث أشرطة التقدم في الواجهة
+    }
+
+    // عرض رسالة نجاح
+    showSuccess(message) {
+        this.showNotification(message, 'success');
+    }
+
+    // عرض رسالة خطأ
+    showError(message) {
+        this.showNotification(message, 'error');
+    }
+
+    // عرض الإشعارات
+    showNotification(message, type) {
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+}
+
+// تهيئة التطبيق
+const medBuildApp = new MedBuild3D();
+
+// دوال مساعدة عامة
+function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+function generateRandomCode(length = 6) {
+    return Math.random().toString(36).substr(2, length).toUpperCase();
+}
+
+// تصدير الدوال للاستخدام في الملفات الأخرى
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { MedBuild3D, formatTime, generateRandomCode };
+}

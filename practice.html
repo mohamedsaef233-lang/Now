@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الورشة التفاعلية - MedBuild3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .workshop-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .workshop-header {
+            background: linear-gradient(135deg, #43a047, #1b5e20);
+            padding: 30px 25px;
+            position: relative;
+            text-align: center;
+            color: white;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+        
+        .workshop-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        
+        .workshop-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .workshop-content {
+            padding: 25px;
+        }
+        
+        .payment-required {
+            background: linear-gradient(135deg, #fff3e0, #ffecb3);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 2px solid #ffb300;
+        }
+        
+        .payment-icon {
+            font-size: 3rem;
+            color: #ffb300;
+            margin-bottom: 15px;
+        }
+        
+        .payment-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+        
+        .payment-desc {
+            color: #bf360c;
+            margin-bottom: 20px;
+        }
+        
+        .workshop-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            border-color: #43a047;
+            transform: translateY(-2px);
+        }
+        
+        .step.active {
+            border-color: #43a047;
+            background: #e8f5e8;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #43a047;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .step-desc {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        .workshop-canvas {
+            width: 100%;
+            height: 300px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 2px dashed #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #64748b;
+        }
+        
+        .canvas-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #43a047;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #43a047;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #388e3c;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+        
+        .btn-payment {
+            background: linear-gradient(135deg, #ffb300, #f57c00);
+            color: white;
+        }
+        
+        .btn-payment:hover {
+            background: linear-gradient(135deg, #ffa000, #ef6c00);
+            transform: translateY(-2px);
+        }
+        
+        .parts-list {
+            display: none;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .part {
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: #e3f2fd;
+            border: 2px solid #1e88e5;
+            cursor: grab;
+            font-weight: 600;
+            color: #1e293b;
+            transition: all 0.3s ease;
+        }
+        
+        .part:hover {
+            background: #bbdefb;
+            transform: scale(1.05);
+        }
+        
+        .assembly-area {
+            display: none;
+            width: 100%;
+            height: 200px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 2px dashed #cbd5e1;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #43a047, #1b5e20);
+            border-radius: 5px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        @media (max-width: 480px) {
+            .workshop-header {
+                padding: 25px 20px;
+            }
+            
+            .workshop-title {
+                font-size: 1.8rem;
+            }
+            
+            .workshop-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="workshop-container">
+        <header class="workshop-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <h1 class="workshop-title">الورشة التفاعلية</h1>
+            <p class="workshop-subtitle">تدريب تفكيك وتجميع</p>
+        </header>
+        
+        <div class="workshop-content">
+            <!-- رسالة الدفع المطلوب -->
+            <div id="paymentRequired" class="payment-required">
+                <div class="payment-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="payment-title">الوصول يتطلب الدفع</div>
+                <div class="payment-desc">يجب عليك الدفع عبر ماستر كارد للوصول إلى الورشة التفاعلية</div>
+                <button class="btn btn-payment" onclick="processPayment()">
+                    <i class="fas fa-credit-card"></i> الدفع الآن
+                </button>
+            </div>
+            
+            <!-- واجهة الورشة (تظهر بعد الدفع) -->
+            <div id="workshopInterface" style="display: none;">
+                <div class="workshop-steps">
+                    <div class="step active" onclick="selectStep(1)">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">التعرف على المكونات</div>
+                            <div class="step-desc">تعرف على أجزاء الحمام المائي</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step" onclick="selectStep(2)">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">التفكيك</div>
+                            <div class="step-desc">تفكيك الجهاز إلى أجزائه</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step" onclick="selectStep(3)">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">التجميع</div>
+                            <div class="step-desc">إعادة تركيب الأجزاء</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- منطقة العرض -->
+                <div class="workshop-canvas" id="workshopCanvas">
+                    <div class="canvas-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div>سيظهر هنا نموذج الجهاز التفاعلي</div>
+                    <div style="font-size: 0.8rem; margin-top: 10px;">اسحب وأفلت الأجزاء للتفاعل</div>
+                </div>
+                
+                <!-- قائمة الأجزاء (للتجميع) -->
+                <div class="parts-list" id="partsList">
+                    <div class="part" draggable="true">الحوض</div>
+                    <div class="part" draggable="true">الغطاء</div>
+                    <div class="part" draggable="true">السخان</div>
+                    <div class="part" draggable="true">الثرموستات</div>
+                    <div class="part" draggable="true">مقياس الحرارة</div>
+                    <div class="part" draggable="true">لوحة التحكم</div>
+                </div>
+                
+                <!-- منطقة التجميع -->
+                <div class="assembly-area" id="assemblyArea"></div>
+                
+                <!-- شريط التقدم -->
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                
+                <!-- أزرار التحكم -->
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="previousStep()" id="prevBtn">السابق</button>
+                    <button class="btn btn-primary" onclick="nextStep()" id="nextBtn">التالي</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let paymentCompleted = false;
+        
+        function processPayment() {
+            const cardNumber = prompt('الرجاء إدخال رقم بطاقة ماستر كارد:');
+            if (cardNumber && cardNumber.length === 16) {
+                const confirmPayment = confirm('سيتم خصم 25$ للوصول إلى الورشة التفاعلية. هل تريد المتابعة؟');
+                if (confirmPayment) {
+                    paymentCompleted = true;
+                    document.getElementById('paymentRequired').style.display = 'none';
+                    document.getElementById('workshopInterface').style.display = 'block';
+                    alert('تم الدفع بنجاح! يمكنك الآن استخدام الورشة التفاعلية.');
+                }
+            } else {
+                alert('رقم البطاقة غير صحيح. الرجاء المحاولة مرة أخرى.');
+            }
+        }
+        
+        function selectStep(step) {
+            if (!paymentCompleted) {
+                alert('يجب الدفع أولاً للوصول إلى هذه الخطوة');
+                return;
+            }
+            
+            currentStep = step;
+            updateStepDisplay();
+        }
+        
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepDisplay();
+            }
+        }
+        
+        function nextStep() {
+            if (currentStep < 3) {
+                currentStep++;
+                updateStepDisplay();
+            } else {
+                alert('تهانينا! لقد أكملت التدريب بنجاح.');
+            }
+        }
+        
+        function updateStepDisplay() {
+            // تحديث الخطوات النشطة
+            document.querySelectorAll('.step').forEach((step, index) => {
+                if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+            
+            // تحديث أزرار التحكم
+            document.getElementById('prevBtn').disabled = currentStep === 1;
+            document.getElementById('nextBtn').textContent = currentStep === 3 ? 'إنهاء' : 'التالي';
+            
+            // تحديث المحتوى حسب الخطوة
+            const canvas = document.getElementById('workshopCanvas');
+            const partsList = document.getElementById('partsList');
+            const assemblyArea = document.getElementById('assemblyArea');
+            const progressBar = document.getElementById('progressBar');
+            
+            switch(currentStep) {
+                case 1:
+                    canvas.innerHTML = `
+                        <div class="canvas-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div>تعرف على أجزاء الحمام المائي</div>
+                        <div style="font-size: 0.8rem; margin-top: 10px;">انقر على الأجزاء لمعرفة المزيد عنها</div>
+                    `;
+                    partsList.style.display = 'none';
+                    assemblyArea.style.display = 'none';
+                    progressBar.style.width = '0%';
+                    break;
+                    
+                case 2:
+                    canvas.innerHTML = `
+                        <div class="canvas-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <div>اسحب الأجزاء لفكها</div>
+                        <div style="font-size: 0.8rem; margin-top: 10px;">اسحب كل جزء إلى خارج الجهاز</div>
+                    `;
+                    partsList.style.display = 'flex';
+                    assemblyArea.style.display = 'none';
+                    progressBar.style.width = '33%';
+                    break;
+                    
+                case 3:
+                    canvas.innerHTML = `
+                        <div class="canvas-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div>قم بتجميع الأجزاء</div>
+                        <div style="font-size: 0.8rem; margin-top: 10px;">اسحب الأجزاء إلى منطقة التجميع</div>
+                    `;
+                    partsList.style.display = 'flex';
+                    assemblyArea.style.display = 'block';
+                    progressBar.style.width = '66%';
+                    break;
+            }
+            
+            // إضافة تفاعل السحب والإفلات
+            if (currentStep >= 2) {
+                initializeDragAndDrop();
+            }
+        }
+        
+        function initializeDragAndDrop() {
+            const parts = document.querySelectorAll('.part');
+            const assemblyArea = document.getElementById('assemblyArea');
+            
+            parts.forEach(part => {
+                part.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', e.target.textContent);
+                });
+            });
+            
+            assemblyArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                assemblyArea.style.backgroundColor = '#e8f5e8';
+            });
+            
+            assemblyArea.addEventListener('dragleave', () => {
+                assemblyArea.style.backgroundColor = '#f8fafc';
+            });
+            
+            assemblyArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                assemblyArea.style.backgroundColor = '#f8fafc';
+                
+                const partName = e.dataTransfer.getData('text/plain');
+                const partElement = document.createElement('div');
+                partElement.className = 'part';
+                partElement.textContent = partName;
+                partElement.style.margin = '5px';
+                
+                assemblyArea.appendChild(partElement);
+                
+                // تحديث التقدم
+                updateProgress();
+            });
+        }
+        
+        function updateProgress() {
+            const placedParts = document.querySelectorAll('#assemblyArea .part').length;
+            const totalParts = document.querySelectorAll('#partsList .part').length;
+            const progress = (placedParts / totalParts) * 100;
+            
+            document.getElementById('progressBar').style.width = `${33 + (progress * 0.66)}%`;
+            
+            if (placedParts === totalParts) {
+                document.getElementById('progressBar').style.width = '100%';
+                alert('تهانينا! لقد قمت بتجميع الجهاز بنجاح.');
+            }
+        }
+        
+        // منع الوصول المباشر بدون دفع
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!paymentCompleted) {
+                document.getElementById('workshopInterface').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
